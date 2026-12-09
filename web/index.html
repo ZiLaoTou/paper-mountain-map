@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://dashscope.aliyuncs.com; img-src 'self' data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>论文山脉 · AI 研究地图</title>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="38" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M2 28 16 4l7 12 5-8 11 20H2Z M9 28l7-12 7 12 M20 21l-4 7 M25 28l4-7 4 7"/>
+      </svg>论文山脉
+    </div>
+    <details id="switcher">
+      <summary><span id="map-name">全领域</span><span aria-hidden="true">⌄</span></summary>
+      <div id="choices"></div>
+    </details>
+    <span id="meta-subtitle">加载论文地形中…</span>
+    <nav>
+      <button id="guide"><i data-icon="help"></i>读图指南</button>
+      <button id="btn-global-report"><i data-icon="chart"></i>研究概览</button>
+      <button id="btn-custom-gradient"><i data-icon="spark"></i>双峰推演</button>
+    </nav>
+  </header>
+  <main>
+    <aside id="index">
+      <div class="search"><i data-icon="search"></i><input type="search" id="query" aria-label="搜索论文、作者或机构" placeholder="搜索论文、作者或机构"></div>
+      <div class="tabs">
+        <button id="peaks" class="active">山峰 <small></small></button>
+        <button id="passes">山口 <small></small></button>
+        <button id="papers">论文 <small></small></button>
+      </div>
+      <div id="list"></div>
+      <div class="key">
+        <div id="legend"></div>
+        <strong>地形高度</strong><span>当前地图论文密度</span>
+        <div class="ramp"></div>
+        <div class="ticks"><span>稀疏</span><span>密集</span></div>
+      </div>
+    </aside>
+    <section id="map" aria-label="三维论文地图">
+      <canvas id="three-canvas"></canvas>
+      <div id="overlay-layer"></div>
+      <div id="toolbar">
+        <button id="browse"><i data-icon="list"></i>目录</button>
+        <select id="filter-scope" aria-label="筛选论文">
+          <option value="all">全部论文</option>
+        </select>
+        <div id="layers">
+          <button id="btn-cards" class="active"><i data-icon="peak"></i>山峰</button>
+          <button id="btn-passes" class="active"><i data-icon="pass"></i>山口</button>
+          <button id="btn-pins" class="active"><i data-icon="pin"></i>论文</button>
+          <button id="btn-gradients"><i data-icon="arrow"></i>梯度</button>
+        </div>
+      </div>
+      <div id="loading" role="status">正在构建三维视图…</div>
+      <div id="readout"></div>
+      <div id="zoom">
+        <button id="plus" aria-label="放大">+</button>
+        <button id="minus" aria-label="缩小">−</button>
+        <button id="btn-reset-view" title="重置视角" aria-label="重置视角"><i data-icon="reset"></i></button>
+      </div>
+      <div class="hint">拖动旋转　·　右键平移　·　滚轮缩放</div>
+    </section>
+  </main>
+  <div id="paper-tooltip" class="paper-tooltip hidden"></div>
+  <aside id="side-drawer" class="side-drawer hidden">
+    <div class="drawer-header">
+      <div id="drawer-tag" class="drawer-tag"></div>
+      <button id="drawer-close" class="drawer-close" aria-label="关闭">✕</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
